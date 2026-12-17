@@ -15,8 +15,8 @@
 <link rel="preload" href="fonts/philosopher-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/letreiro.webp" as="image" media="(min-width:761px), (orientation:landscape)">
 <link rel="preload" href="img/badiga.webp" as="image" media="(max-width:760px) and (orientation:portrait)">
-<link rel="preload" href="img/hero/p1.webp" as="image" media="(orientation:landscape)" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="preload" href="img/hero/q1.webp" as="image" media="(orientation:landscape)" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=8">
 <script>if(matchMedia('(orientation:portrait) and (max-width:1100px)').matches)document.documentElement.classList.add('vid')</script>
 </head>
 <body>
@@ -31,8 +31,7 @@
 
 <main>
 <section class="hero" id="inicio">
-  <canvas class="h-gl" id="tinta" aria-hidden="true"></canvas>
-  <div class="h-arte" id="arte"><video class="h-video" id="video" muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="img/hero/poster.webp" aria-hidden="true"></video></div>
+  <div class="h-arte" id="arte"><div class="mold h-mold"><canvas class="h-gl" id="tinta" aria-hidden="true"></canvas><video class="h-video" id="video" muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="img/hero/poster.webp" aria-hidden="true"></video></div></div>
   <div class="h-corpo">
     <h1 class="h-nome" id="nome" aria-label="Badiga Tattoo">
       <span class="lt lt-um"><img src="img/letreiro.webp" alt="" width="2200" height="453"></span>
@@ -144,8 +143,8 @@
   <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><button class="bt bt-cor" id="lbQuero" type="button">Quero uma assim</button></figcaption></figure>
   <button class="lb-n lb-s" id="lbS" type="button" aria-label="Próxima">›</button>
 </div>
-<script src="js/obras.js?v=5"></script>
-<script src="js/tinta.js?v=5"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/obras.js?v=8"></script>
+<script src="js/tinta.js?v=8"></script>
+<script src="js/main.js?v=8"></script>
 </body>
 </html>

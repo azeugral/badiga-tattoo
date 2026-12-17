@@ -42,14 +42,16 @@ p{margin:0}
 .bt-nav{min-height:42px;padding:0 18px;font-size:.8rem}
 .menu-bt{display:none;background:none;border:1.5px solid var(--linha2);height:42px;padding:0 16px;font:600 .95rem/1 var(--f);letter-spacing:.02em}
 
-/* hero: tinta em movimento na tela toda, letreiro de ouro na largura útil, dados em linha (base: Fernando Fernandes) */
-.hero{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);isolation:isolate;text-align:center}
-.h-gl{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
-.h-arte{position:relative;flex:1 1 0;min-height:0;z-index:-1}
-.h-video{display:none;position:absolute;left:50%;top:0;height:168%;width:auto;aspect-ratio:2/3;max-width:none;transform:translateX(-50%);pointer-events:none}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:-1;background:linear-gradient(to bottom,rgba(8,8,10,0),var(--bg));pointer-events:none}
+/* hero: tattoo emoldurada, letreiro de ouro na largura útil, dados em linha (base: Fernando Fernandes) */
+.hero{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;text-align:center}
+/* a moldura: passe-partout e dois filetes; a animação vive só aqui dentro */
+.h-arte{flex:1 1 0;min-height:0;display:grid;place-items:center;container-type:size;margin:calc(var(--nav) + clamp(4px,1.2vh,14px)) clamp(16px,4vw,48px) clamp(14px,2.6vh,28px)}
+.h-mold{width:min(100cqw,150cqh);height:100cqh;animation:quadro 1.4s var(--ease) both}
+.h-gl,.h-video{display:block;width:100%;height:100%;object-fit:cover;background:#08080a}
+.h-video{display:none}
+@keyframes quadro{from{opacity:0}to{opacity:1}}
 .h-corpo{position:relative;flex:none;padding:0 clamp(16px,4vw,48px) clamp(18px,3.4vh,34px)}
-.h-nome{margin:0 auto;width:min(100%,1320px,calc((100svh - var(--nav) - 190px) * 1.9));line-height:0}
+.h-nome{margin:0 auto;width:min(100%,1320px,calc((100svh - var(--nav) - 190px) * 1.6));line-height:0}
 .lt{position:relative;display:block;animation:acende 1.3s .15s var(--ease) both}
 .lt img{width:100%;height:auto}
 .lt::after{content:"";position:absolute;inset:0;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;
@@ -259,7 +261,7 @@ figcaption span{display:block;color:var(--tx2);font-size:.95rem;margin-top:5px;t
   .h-info>div{padding:11px 6px 0}.h-info>div:nth-child(3){display:none}
   .h-info b{font-size:1.04rem}.h-info span{font-size:.86rem;margin-top:3px}
 }
-@media (orientation:landscape) and (max-height:520px){.hero{min-height:320px}.h-nome{width:min(100%,430px)}.h-info{display:none}.h-bts{padding-top:6px}}
+@media (orientation:landscape) and (max-height:520px){.hero{min-height:320px}.h-nome{width:min(100%,300px)}.h-info{display:none}.h-arte{margin-top:18px;margin-bottom:10px}.h-bts{padding-top:6px}}
 @media (max-width:360px){.h-bts .bt{font-size:.92rem;padding:0 4px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev,.item{opacity:1;transform:none}.lt::after{display:none}}
 
@@ -287,3 +289,5 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
   .ad .lin::after{width:22px;height:22px}.ad .lin::before{width:10px;background-size:8px 2px}
 }
 .h-info span{text-wrap:balance}
+/* celular baixo: a moldura fica com o espaço dos dados */
+@media (max-width:760px) and (orientation:portrait) and (max-height:700px){.h-info{display:none}.h-nome{width:min(100%,460px,calc(100svh * .46))}}

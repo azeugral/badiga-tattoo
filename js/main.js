@@ -3,40 +3,37 @@
   var calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   /* ===== hero ===== */
-  var hero = $('inicio'), tela = $('tinta'), arte = $('arte'), nome = $('nome'), video = $('video'), root = d.documentElement;
+  var hero = $('inicio'), tela = $('tinta'), video = $('video'), root = d.documentElement;
   var R = null, vivo = true, ini = 0, raf = 0, pausa = 0;
   function encaixa() {
     if (!R) return;
-    var W = hero.clientWidth, H = hero.clientHeight, s = Math.min(devicePixelRatio || 1, 1.6); s = Math.min(s, Math.sqrt((matchMedia('(pointer:coarse)').matches ? 1100000 : 2600000) / (W * H)));
+    var W = tela.clientWidth, H = tela.clientHeight, s = Math.min(devicePixelRatio || 1, 2);
     tela.width = Math.round(W * s); tela.height = Math.round(H * s);
-    var topo = Math.min(58, H * .07), base = nome.getBoundingClientRect().top - hero.getBoundingClientRect().top + nome.offsetHeight * .2, z = base - topo;
-    R.P.h = Math.min(z * 1.1, W / 1.0) * s; R.P.cx = tela.width / 2; R.P.cy = tela.height - (topo + z * .5) * s;
-    R.P.chao = 1 - base / H; R.P.red = Math.max(2, tela.width / 620); R.medir();
   }
   function laco(t) {
     raf = 0; if (!vivo || !R) return;
     if (!ini) ini = t;
-    var s = (t - ini) / 1000, C = TINTA.CICLO;
+    var s = (t - ini) / 1000 + .7, C = TINTA.CICLO;
     R.quadro(s % C, s < TINTA.T);
     raf = requestAnimationFrame(laco);
   }
   function aoVivo() {
     root.classList.remove('vid');
     var n = 0, L = [];
-    for (var i = 1; i <= TINTA.N; i++) (function (i) { var m = new Image(); m.crossOrigin = 'anonymous'; m.src = 'img/hero/p' + i + '.webp'; L[i - 1] = m; m.decode().then(function () { if (R && i > 1) R.poe(i - 1, m); }, function () {}); })(i);
+    for (var i = 1; i <= TINTA.N; i++) (function (i) { var m = new Image(); m.crossOrigin = 'anonymous'; m.src = 'img/hero/q' + i + '.webp'; L[i - 1] = m; m.decode().then(function () { if (R && i > 1) R.poe(i - 1, m); }, function () {}); })(i);
     L[0].decode().then(function () {
       R = TINTA.criar(tela, [L[0]]); if (!R) return;
       L.forEach(function (m, i) { if (i && m.complete && m.naturalWidth) R.poe(i, m); });
-      encaixa(); if (calmo) { R.quadro(4, false); return; }
+      encaixa(); if (calmo) { R.quadro(6, false); return; }
       raf = requestAnimationFrame(laco);
     });
-    addEventListener('resize', function () { encaixa(); if (calmo && R) R.quadro(4, false); });
+    addEventListener('resize', function () { encaixa(); if (calmo && R) R.quadro(6, false); });
     if (d.fonts) d.fonts.ready.then(encaixa);
     tela.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R = null; });
   }
   if (root.classList.contains('vid')) {
     if (!calmo) {
-      video.muted = true; video.src = 'img/hero/tinta.mp4';
+      video.muted = true; video.src = 'img/hero/moldura.mp4';
       var p = video.play(); if (p && p.catch) p.catch(function (e) { if (e.name === 'NotAllowedError') aoVivo(); });
     }
     /* virou o aparelho de lado: a tinta larga assume */

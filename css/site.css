@@ -44,9 +44,12 @@ p{margin:0}
 
 /* hero: tattoo emoldurada, letreiro de ouro na largura útil, dados em linha (base: Fernando Fernandes) */
 .hero{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;text-align:center}
+/* tinta de fundo, lenta, atrás da moldura; some antes da próxima seção */
+.h-fundo{position:absolute;inset:0;z-index:-1;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent);animation:quadro 2.4s ease both}
+.h-fundo>*{display:block;width:100%;height:100%;object-fit:cover}.h-fundo video,.vid .h-fundo canvas{display:none}.vid .h-fundo video{display:block}
 /* a moldura: passe-partout e dois filetes; a animação vive só aqui dentro */
 .h-arte{flex:1 1 0;min-height:0;display:grid;place-items:center;container-type:size;margin:calc(var(--nav) + clamp(4px,1.2vh,14px)) clamp(16px,4vw,48px) clamp(14px,2.6vh,28px)}
-.h-mold{width:min(100cqw,150cqh);height:100cqh;animation:quadro 1.4s var(--ease) both}
+.h-mold{background:#101013;width:min(100cqw,150cqh);height:100cqh;animation:quadro 1.4s var(--ease) both}
 .h-gl,.h-video{display:block;width:100%;height:100%;object-fit:cover;background:#08080a}
 .h-video{display:none}
 @keyframes quadro{from{opacity:0}to{opacity:1}}

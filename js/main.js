@@ -4,45 +4,51 @@
 
   /* ===== hero ===== */
   var hero = $('inicio'), tela = $('tinta'), video = $('video'), root = d.documentElement;
+  var fundo = $('fumo'), fundoV = $('fundoV'), F = null;                     /* tinta de fundo */
   var R = null, vivo = true, ini = 0, raf = 0, pausa = 0;
   function encaixa() {
+    if (F) { var k = Math.min(1, Math.sqrt((matchMedia('(pointer:coarse)').matches ? 180000 : 520000) / (fundo.clientWidth * fundo.clientHeight))); fundo.width = Math.round(fundo.clientWidth * k); fundo.height = Math.round(fundo.clientHeight * k); }
     if (!R) return;
     var W = tela.clientWidth, H = tela.clientHeight, s = Math.min(devicePixelRatio || 1, 2);
     tela.width = Math.round(W * s); tela.height = Math.round(H * s);
   }
   function laco(t) {
-    raf = 0; if (!vivo || !R) return;
+    raf = 0; if (!vivo || !(R || F)) return;
     if (!ini) ini = t;
     var s = (t - ini) / 1000 + .7, C = TINTA.CICLO;
-    R.quadro(s % C, s < TINTA.T);
+    if (R) R.quadro(s % C, s < TINTA.T);
+    if (F) F(t / 1000 % FUMO.CICLO);
     raf = requestAnimationFrame(laco);
   }
   function aoVivo() {
     root.classList.remove('vid');
+    F = FUMO.criar(fundo); encaixa(); if (F) { if (calmo) F(0); else raf = requestAnimationFrame(laco); }
+    fundo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); F = null; });
     var n = 0, L = [];
     for (var i = 1; i <= TINTA.N; i++) (function (i) { var m = new Image(); m.crossOrigin = 'anonymous'; m.src = 'img/hero/q' + i + '.webp'; L[i - 1] = m; m.decode().then(function () { if (R && i > 1) R.poe(i - 1, m); }, function () {}); })(i);
     L[0].decode().then(function () {
       R = TINTA.criar(tela, [L[0]]); if (!R) return;
       L.forEach(function (m, i) { if (i && m.complete && m.naturalWidth) R.poe(i, m); });
       encaixa(); if (calmo) { R.quadro(6, false); return; }
-      raf = requestAnimationFrame(laco);
+      ini = 0; if (!raf) raf = requestAnimationFrame(laco);
     });
-    addEventListener('resize', function () { encaixa(); if (calmo && R) R.quadro(6, false); });
+    addEventListener('resize', function () { encaixa(); if (calmo) { if (R) R.quadro(6, false); if (F) F(0); } });
     if (d.fonts) d.fonts.ready.then(encaixa);
     tela.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R = null; });
   }
   if (root.classList.contains('vid')) {
     if (!calmo) {
       video.muted = true; video.src = 'img/hero/moldura.mp4';
+      fundoV.muted = true; fundoV.src = 'img/hero/fundo.mp4'; var pf = fundoV.play(); if (pf && pf.catch) pf.catch(function () {});
       var p = video.play(); if (p && p.catch) p.catch(function (e) { if (e.name === 'NotAllowedError') aoVivo(); });
     }
     /* virou o aparelho de lado: a tinta larga assume */
-    matchMedia('(orientation:landscape)').addEventListener('change', function (e) { if (e.matches && !R && root.classList.contains('vid')) { video.pause(); aoVivo(); } });
+    matchMedia('(orientation:landscape)').addEventListener('change', function (e) { if (e.matches && !R && root.classList.contains('vid')) { video.pause(); fundoV.pause(); aoVivo(); } });
   } else aoVivo();
   new IntersectionObserver(function (es) {
     vivo = es[0].isIntersecting;
-    if (root.classList.contains('vid')) { if (!calmo && video.src) { if (vivo) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else video.pause(); } }
-    else if (R && !calmo) { if (vivo && !raf) { ini += performance.now() - pausa; raf = requestAnimationFrame(laco); } else if (!vivo) pausa = performance.now(); }
+    if (root.classList.contains('vid')) { if (!calmo && video.src) { if (vivo) { var p = video.play(); if (p && p.catch) p.catch(function () {}); var q = fundoV.play(); if (q && q.catch) q.catch(function () {}); } else { video.pause(); fundoV.pause(); } } }
+    else if ((R || F) && !calmo) { if (vivo && !raf) { ini += performance.now() - pausa; raf = requestAnimationFrame(laco); } else if (!vivo) pausa = performance.now(); }
   }).observe(hero);
 
   /* ===== nav ===== */
